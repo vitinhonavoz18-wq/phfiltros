@@ -22,6 +22,7 @@ const eslintConfig = [
       ".bundle/**",
       "out/**",
       ".wrangler/**",
+      "showreel-connectfly/**",
     ],
   },
 ];
