@@ -26,7 +26,7 @@ Repositório → **Settings → Secrets and variables → Actions → New reposi
 npm run deploy          # padrão: Workers + Static Assets
 npm run deploy:bundle   # alternativo: Worker autocontido (arquivos embutidos no script)
 ```
-O modo `deploy:bundle` (config `wrangler.bundle.jsonc`) foi usado na primeira publicação. Ele existe para ambientes onde o envio de Static Assets é bloqueado. Limite: cerca de 3 MB compactados no plano gratuito — com muitas fotos, use o modo padrão.
+O modo `deploy:bundle` (config `wrangler.bundle.jsonc`) foi usado na primeira publicação e na publicação da reestruturação do catálogo (dez/2026, ~4,7 MB compactados). Ele existe para ambientes onde o envio de Static Assets é bloqueado. Limite: cerca de 3 MB compactados no plano gratuito — com muitas fotos, use o modo padrão.
 
 ## Histórico e rollback
 - Painel: **Workers & Pages → phfiltros → Deployments** → escolher versão → *Rollback*.

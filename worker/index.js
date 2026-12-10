@@ -6,14 +6,8 @@
  */
 
 // Páginas da versão anterior do site → novas páginas (301 preserva o SEO).
-const REDIRECTS = {
-  "/solucoes/filtros-residenciais": "/produtos/filtros-e-refis",
-  "/solucoes/purificadores-de-agua": "/produtos/purificadores",
-  "/solucoes/filtros-comerciais": "/produtos?uso=comercial",
-  "/solucoes/sistemas-de-filtragem": "/servicos",
-  "/solucoes/refis-e-acessorios": "/produtos/filtros-e-refis",
-  "/solucoes/instalacao-e-manutencao": "/servicos",
-};
+
+import { REDIRECTS } from "./redirects.js";
 
 export default {
   async fetch(request, env) {
