@@ -18,10 +18,11 @@ const places = [
 
 // ⚠️ Exibir somente opções compatíveis com os serviços confirmados pela PH Filtros.
 const needs = [
-  { value: "Comprar um filtro", icon: "cart" },
-  { value: "Trocar o refil", icon: "refresh" },
-  { value: "Solicitar manutenção", icon: "wrench" },
+  { value: "Comprar um purificador ou bebedouro", icon: "purifier" },
+  { value: "Comprar ou trocar o refil", icon: "refresh" },
   { value: "Instalar um equipamento", icon: "install" },
+  { value: "Manutenção ou reparo", icon: "wrench" },
+  { value: "Peças, mangueiras ou acessórios", icon: "gear" },
   { value: "Receber orientação", icon: "chat" },
 ];
 
@@ -104,7 +105,7 @@ export function QuoteWizard() {
             Orçamento em 3 passos
           </p>
           <h2 id="orcamento-title" data-reveal className="font-display mt-4 text-[clamp(2.1rem,4.6vw,3.4rem)] font-semibold leading-[1.05] text-ink">
-            Encontre o filtro ideal para você.
+            Peça seu orçamento em menos de 1 minuto.
           </h2>
           <p data-reveal style={{ ["--reveal-delay" as string]: "100ms" }} className="mt-5 max-w-md text-lg leading-relaxed text-slate">
             Responda três perguntas rápidas. Sua solicitação chega organizada no nosso WhatsApp e um especialista orienta você na escolha.

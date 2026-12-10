@@ -172,7 +172,7 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: calc(80px + var(--promo-h, 0px));
+  scroll-margin-top: calc(var(--header-h) + 12px + var(--promo-h, 0px));
 }
 
 /* ---------- Typography helpers ---------- */
@@ -409,6 +409,7 @@ details[open] .faq-body {
    CAMPANHAS PROMOCIONAIS (ativadas por html[data-campaign])
    ============================================================ */
 :root {
+  --header-h: 72px;
   --promo-h: 0px;
   --cmp-accent: #00c8f5;
   --cmp-accent-soft: #007bdb;
@@ -417,6 +418,11 @@ details[open] .faq-body {
 }
 html[data-campaign] {
   --promo-h: 36px;
+}
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 120px;
+  }
 }
 html:not([data-campaign]) .cmp-on {
   display: none !important;

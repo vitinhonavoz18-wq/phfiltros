@@ -1,17 +1,24 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { WhatsAppGlyph, Icon } from "@/components/ui/Icon";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { openSearch } from "@/components/catalog/SearchDialog";
+import { FINDER_HREF } from "./nav";
 import { track } from "@/lib/analytics";
 
 /**
  * Desktop: botão flutuante de WhatsApp.
- * Mobile: barra fixa inferior com WhatsApp + atalho para o orçamento.
- * Aparece depois que o visitante começa a rolar a página.
+ * Mobile: barra fixa inferior com busca, localizador de filtros e WhatsApp.
+ * Aparece depois que o visitante começa a rolar a página. Nas páginas de
+ * produto, a barra própria do produto (com a mensagem do item) assume o lugar.
  */
 export function ContactDock() {
   const [visible, setVisible] = useState(false);
+  const pathname = usePathname() || "/";
+  const onProductPage = /^\/produtos\/[^/]+\/[^/]+/.test(pathname);
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 420);
     onScroll();
@@ -45,27 +52,33 @@ export function ContactDock() {
       </div>
 
       {/* Mobile */}
-      <div
-        className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-abyss/90 px-3 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl transition-transform duration-500 md:hidden ${
-          visible ? "translate-y-0" : "translate-y-full"
-        }`}
-      >
-        <div className="flex gap-2">
-          <a
-            href="#orcamento"
-            onClick={() => track("contact_click", { location: "mobile_bar_quote" })}
-            className="btn btn-ghost-dark min-h-12 flex-1 whitespace-nowrap px-3 text-sm"
-          >
-            <Icon name="sliders" className="size-4" />
-            Orçamento
-          </a>
-          <WhatsAppLink location="mobile_bar" className="btn btn-wa min-h-12 flex-[1.4] whitespace-nowrap px-3 text-sm">
-            <WhatsAppGlyph className="size-5" />
-            <span className="cmp-off">Falar no WhatsApp</span>
-            <span className="cmp-on">Quero 30% OFF</span>
-          </WhatsAppLink>
+      {!onProductPage && (
+        <div
+          className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-abyss/92 px-3 pb-[max(.6rem,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-xl transition-transform duration-500 md:hidden ${
+            visible ? "translate-y-0" : "translate-y-full"
+          }`}
+        >
+          <div className="flex items-stretch gap-2">
+            <button type="button" onClick={openSearch} className="flex min-h-12 w-14 flex-col items-center justify-center gap-0.5 rounded-xl text-[0.68rem] font-semibold text-white/75">
+              <Icon name="search" className="size-5 text-crystal" />
+              Buscar
+            </button>
+            <Link
+              href={FINDER_HREF}
+              onClick={() => track("contact_click", { location: "mobile_bar_finder" })}
+              className="flex min-h-12 w-16 flex-col items-center justify-center gap-0.5 rounded-xl text-[0.68rem] font-semibold text-white/75"
+            >
+              <Icon name="cartridge" className="size-5 text-crystal" />
+              Meu refil
+            </Link>
+            <WhatsAppLink location="mobile_bar" className="btn btn-wa min-h-12 flex-1 whitespace-nowrap px-3 text-sm">
+              <WhatsAppGlyph className="size-5" />
+              <span className="cmp-off">Falar no WhatsApp</span>
+              <span className="cmp-on">Quero 30% OFF</span>
+            </WhatsAppLink>
+          </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

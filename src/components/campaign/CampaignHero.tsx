@@ -14,14 +14,14 @@ export function CampaignHero({ campaign }: { campaign: Campaign }) {
     <section
       id="black-friday"
       aria-labelledby="bf-title"
-      className="cmp-on grain relative isolate overflow-hidden bg-[var(--cmp-surface)] pt-[calc(72px+var(--promo-h))] text-white"
+      className="cmp-on grain relative isolate overflow-hidden bg-[var(--cmp-surface)] pt-[calc(var(--header-h)+var(--promo-h))] text-white"
     >
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(75%_70%_at_78%_38%,rgba(0,123,219,.38)_0%,rgba(4,20,38,.55)_38%,transparent_70%),linear-gradient(180deg,#050608_0%,#0b0e13_60%,#050608_100%)]" />
       <div aria-hidden className="bf-grid absolute inset-0 -z-10 opacity-[.35]" />
       <WaterCanvas className="-z-10 opacity-60 mix-blend-screen" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-b from-transparent to-[var(--cmp-surface)]" />
 
-      <div className="mx-auto grid min-h-[calc(100svh-72px-var(--promo-h))] max-w-7xl items-center gap-10 px-5 pb-16 pt-8 md:px-8 lg:grid-cols-[1.12fr_.88fr] lg:pb-20">
+      <div className="mx-auto grid min-h-[calc(100svh-var(--header-h)-var(--promo-h))] max-w-7xl items-center gap-10 px-5 pb-16 pt-8 md:px-8 lg:grid-cols-[1.12fr_.88fr] lg:pb-20">
         <div className="relative z-10">
           <p className="reveal-fade inline-flex items-center gap-3 rounded-full border border-white/12 bg-white/[.04] py-1.5 pl-2 pr-4 backdrop-blur-sm" style={{ animationDelay: "60ms" }}>
             <span className="relative flex size-2.5">
