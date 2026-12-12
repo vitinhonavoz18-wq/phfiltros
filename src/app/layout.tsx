@@ -6,6 +6,7 @@ import { defaultDescription, defaultTitle, JsonLd, localBusinessJsonLd } from "@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ContactDock } from "@/components/layout/ContactDock";
+import { SearchDialog } from "@/components/catalog/SearchDialog";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { PendingNotice } from "@/components/ui/PendingNotice";
 import { Tracking } from "@/components/tracking/Tracking";
@@ -25,12 +26,21 @@ export const metadata: Metadata = {
   applicationName: site.name,
   alternates: { canonical: "/" },
   keywords: [
+    "assistência técnica purificador de água Salvador",
+    "conserto de purificador de água",
+    "manutenção de purificador IBBL",
     "filtros de água em Salvador",
-    "purificadores de água em Salvador",
-    "manutenção de filtros Salvador",
+    "purificador de água Salvador",
+    "refil para purificador",
+    "refil IBBL",
+    "purificador IBBL",
+    "purificador Soft Everest",
+    "refil Soft Everest",
+    "Superzon purificador",
+    "elemento filtrante",
+    "manutenção de purificador Salvador",
     "troca de refil Salvador",
-    "filtragem de água Bahia",
-    "empresa de filtros Salvador",
+    "instalação de purificador Salvador",
   ],
   openGraph: {
     type: "website",
@@ -64,6 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="conteudo">{children}</main>
         <Footer />
         <ContactDock />
+        <SearchDialog />
         <CookieConsent />
         <PendingNotice />
         <RevealObserver />

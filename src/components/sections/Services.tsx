@@ -2,6 +2,7 @@ import { services } from "@/config/content";
 import { Icon } from "@/components/ui/Icon";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { ViewTracker } from "@/components/tracking/ViewTracker";
+import Link from "next/link";
 
 export function Services() {
   return (
@@ -11,13 +12,13 @@ export function Services() {
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <div data-reveal>
-            <p className="eyebrow text-crystal">Serviços</p>
+            <p className="eyebrow text-crystal">Assistência técnica PH Filtros</p>
             <h2 id="servicos-title" className="font-display mt-4 max-w-3xl text-[clamp(2.1rem,4.6vw,3.6rem)] font-semibold leading-[1.05]">
-              Cuidado com a sua água em cada detalhe.
+              Assistência técnica completa para o seu purificador.
             </h2>
           </div>
           <p data-reveal style={{ ["--reveal-delay" as string]: "120ms" }} className="max-w-sm text-white/60">
-            Do primeiro contato à manutenção, um atendimento que acompanha o seu equipamento.
+            Seu purificador precisa de manutenção? Conte com a PH Filtros para cuidar do seu equipamento e manter seu sistema de purificação funcionando adequadamente.
           </p>
         </div>
 
@@ -39,15 +40,21 @@ export function Services() {
                   label={s.name}
                   message={s.whatsappMessage}
                   interest={s.name}
-                  className="inline-flex items-center gap-2 justify-self-start rounded-full border border-white/15 px-5 py-3 text-sm font-semibold transition-all duration-500 hover:border-crystal hover:bg-crystal hover:text-abyss md:justify-self-end"
+                  className="inline-flex items-center gap-2 justify-self-start rounded-full bg-wa px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_-10px_rgba(18,122,64,.7)] transition-all duration-500 hover:bg-[#0e6634] md:justify-self-end"
                 >
-                  Solicitar
+                  Solicitar atendimento
                   <Icon name="arrowUpRight" className="size-4" />
                 </WhatsAppLink>
               </div>
             </li>
           ))}
         </ul>
+        <div data-reveal className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-white/60">Quer saber como funciona cada atendimento e o que está incluso?</p>
+          <Link href="/servicos" className="btn btn-ghost-dark min-h-12 px-6 text-sm">
+            Ver assistência técnica <Icon name="arrow" className="size-4" />
+          </Link>
+        </div>
       </div>
     </section>
   );

@@ -25,7 +25,7 @@ export function Regional() {
             <WhatsAppLink
               location="regional"
               message="Olá! Gostaria de saber se a PH Filtros atende na minha região. Meu bairro/cidade é: "
-              className="btn btn-primary"
+              className="btn btn-wa"
             >
               <WhatsAppGlyph className="size-5" />
               Consultar atendimento na minha região

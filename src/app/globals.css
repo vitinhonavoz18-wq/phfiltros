@@ -15,6 +15,7 @@
   --color-ink: #0b1b2e;
   --color-slate: #4a5d73;
   --color-wa: #127a40;
+  --color-wa-light: #25d366;
 
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -172,7 +173,7 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: calc(80px + var(--promo-h, 0px));
+  scroll-margin-top: calc(var(--header-h) + 12px + var(--promo-h, 0px));
 }
 
 /* ---------- Typography helpers ---------- */
@@ -318,14 +319,41 @@ section[id] {
   border-color: var(--color-brand);
   color: var(--color-brand);
 }
+/* Todos os botões que abrem o WhatsApp usam o verde (btn-wa ou btn-wa-ghost). */
 .btn-wa {
   color: #fff;
-  background: var(--color-wa);
-  box-shadow: 0 10px 28px -10px rgb(18 122 64 / 0.7);
+  background: linear-gradient(135deg, #0f6e39 0%, var(--color-wa) 50%, #179c51 130%);
+  box-shadow:
+    0 10px 28px -10px rgb(18 122 64 / 0.75),
+    inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+.btn-wa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease-water);
 }
 .btn-wa:hover {
   transform: translateY(-2px);
-  background: #0e6634;
+  box-shadow:
+    0 18px 40px -12px rgb(18 140 70 / 0.8),
+    inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+.btn-wa:hover::after {
+  transform: translateX(120%);
+}
+.btn-wa-ghost {
+  color: var(--color-wa);
+  border: 1.5px solid rgb(18 122 64 / 0.45);
+  background: rgb(18 122 64 / 0.05);
+}
+.btn-wa-ghost:hover {
+  color: #fff;
+  border-color: var(--color-wa);
+  background: var(--color-wa);
 }
 
 /* Underline link */
@@ -409,6 +437,7 @@ details[open] .faq-body {
    CAMPANHAS PROMOCIONAIS (ativadas por html[data-campaign])
    ============================================================ */
 :root {
+  --header-h: 72px;
   --promo-h: 0px;
   --cmp-accent: #00c8f5;
   --cmp-accent-soft: #007bdb;
@@ -417,6 +446,11 @@ details[open] .faq-body {
 }
 html[data-campaign] {
   --promo-h: 36px;
+}
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 120px;
+  }
 }
 html:not([data-campaign]) .cmp-on {
   display: none !important;
@@ -562,5 +596,12 @@ html[data-campaign] .cmp-off {
   .ticker-track,
   .promo-bar-sheen {
     animation: none !important;
+  }
+}
+
+/* Desfoque da água só em telas com mouse (no celular custa caro e o canvas já é suave). */
+@media (pointer: fine) {
+  .water-canvas {
+    filter: blur(1.5px);
   }
 }

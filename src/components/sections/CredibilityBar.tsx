@@ -3,9 +3,9 @@ import { Icon } from "@/components/ui/Icon";
 import { site } from "@/config/site";
 
 const items = [
-  { icon: "headset", title: "Atendimento especializado", text: "Orientação de quem entende de filtragem." },
-  { icon: "pin", title: "Salvador e região", text: "Atendimento perto de você." },
-  { icon: "drop", title: "Soluções em filtragem", text: "Para casas, apartamentos e empresas." },
+  { icon: "tool", title: "Assistência técnica", text: "Manutenção e reparo de purificadores." },
+  { icon: "refresh", title: "Troca de refil e instalação", text: "Atendimento em Salvador e região." },
+  { icon: "grid", title: "Catálogo para compra", text: "IBBL, Soft Everest e Superzon." },
 ];
 
 export function CredibilityBar() {

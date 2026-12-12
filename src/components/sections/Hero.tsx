@@ -1,83 +1,96 @@
-import { HeroVisual } from "@/components/visuals/HeroVisual";
+import Link from "next/link";
 import { WaterCanvas } from "@/components/visuals/WaterCanvas";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { Icon, WhatsAppGlyph } from "@/components/ui/Icon";
-import { site } from "@/config/site";
+import { HeroShowcase } from "@/components/visuals/HeroShowcase";
+import { heroVariants, activeHeroVariant } from "@/config/content";
+import { CATALOG_HREF } from "@/components/layout/nav";
+
+/** Problemas mais comuns: cada um abre o WhatsApp com a mensagem pronta. */
+const symptoms = [
+  { label: "Não está gelando", msg: "Olá! Meu purificador não está gelando. Marca/modelo: " },
+  { label: "Vazamento", msg: "Olá! Meu purificador está vazando. Marca/modelo: " },
+  { label: "Vazão fraca", msg: "Olá! A água do meu purificador está saindo fraca. Marca/modelo: " },
+  { label: "Troca de refil", msg: "Olá! Preciso trocar o refil do meu purificador. Marca/modelo: " },
+  { label: "Instalação", msg: "Olá! Gostaria de instalar um purificador. Marca/modelo: " },
+];
 
 export function Hero() {
+  const copy = heroVariants[activeHeroVariant];
   return (
-    <section className="grain relative isolate overflow-hidden bg-abyss pt-[calc(72px+var(--promo-h))] text-white" aria-labelledby="hero-title">
+    <section className="grain relative isolate overflow-hidden bg-abyss pt-[calc(var(--header-h)+var(--promo-h))] text-white" aria-labelledby="hero-title">
       {/* Fundo cinematográfico */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_75%_30%,#0a3a6e_0%,#041426_42%,#020810_75%)]" />
       <div aria-hidden className="absolute -left-40 top-1/3 -z-10 size-[520px] rounded-full bg-brand/20 blur-[120px]" />
-      <WaterCanvas className="-z-10 opacity-80 mix-blend-screen" />
+      <WaterCanvas className="-z-10 opacity-45 mix-blend-screen" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-abyss" />
 
-      <div className="mx-auto grid min-h-[calc(100svh-72px-var(--promo-h))] max-w-7xl items-center gap-6 px-5 pb-16 pt-10 md:px-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-10 lg:pb-24">
+      <div className="mx-auto grid min-h-[calc(100svh-var(--header-h)-var(--promo-h))] max-w-7xl items-center gap-2 px-5 pb-12 pt-2 md:px-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-8 lg:pb-16 lg:pt-6">
         <div className="relative z-10 max-w-2xl">
           <p className="reveal-fade inline-flex items-center gap-3 rounded-full border border-crystal/25 bg-crystal/[.06] py-1.5 pl-1.5 pr-4 backdrop-blur-sm" style={{ animationDelay: "80ms" }}>
             <span className="grid size-7 place-items-center rounded-full bg-gradient-to-br from-crystal to-brand">
-              <Icon name="medal" className="size-4 text-white" />
+              <Icon name="tool" className="size-4 text-white" />
             </span>
-            <span className="eyebrow text-[0.7rem] text-white/90">Mais de {site.yearsOfExperience} anos de experiência</span>
+            <span className="eyebrow text-[0.68rem] text-white/90">{copy.eyebrow}</span>
           </p>
 
-          <h1 id="hero-title" className="font-display mt-7 text-[clamp(2.6rem,7.2vw,5.4rem)] font-semibold leading-[1.02]">
+          <h1 id="hero-title" className="font-display mt-6 text-[clamp(2.1rem,5.4vw,4.2rem)] font-semibold leading-[1.03]">
             <span className="reveal-line">
-              <span style={{ animationDelay: "150ms" }}>Sua água merece mais.</span>
+              <span style={{ animationDelay: "150ms" }}>{copy.titleA}</span>
             </span>
             <span className="reveal-line">
               <span className="text-water" style={{ animationDelay: "300ms" }}>
-                Sua família também.
+                {copy.titleB}
               </span>
             </span>
           </h1>
 
-          <p className="reveal-fade mt-7 max-w-xl text-[1.075rem] leading-relaxed text-white/72 md:text-lg" style={{ animationDelay: "520ms" }}>
-            Há mais de {site.yearsOfExperience} anos, a PH Filtros oferece soluções em filtragem de água, unindo experiência, qualidade e atendimento
-            especializado em Salvador e região.
+          <p className="reveal-fade mt-6 max-w-xl text-[1.05rem] leading-relaxed text-white/72 md:text-lg" style={{ animationDelay: "520ms" }}>
+            {copy.subtitle}
           </p>
 
-          <div className="reveal-fade mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "680ms" }}>
-            <WhatsAppLink location="hero" label="Solicitar meu orçamento" className="btn btn-primary min-h-14 px-7 text-base">
+          <div className="reveal-fade mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "680ms" }}>
+            <WhatsAppLink
+              location="hero"
+              label="Solicitar assistência técnica"
+              message="Olá! Preciso de assistência técnica para o meu purificador. Marca/modelo e o que está acontecendo: "
+              interest="Assistência técnica"
+              className="btn btn-wa min-h-14 px-7 text-base"
+            >
               <WhatsAppGlyph className="size-5" />
-              Solicitar meu orçamento
+              Solicitar assistência técnica
             </WhatsAppLink>
-            <a href="#solucoes" className="btn btn-ghost-dark min-h-14 px-7 text-base">
-              Conhecer nossas soluções
+            <Link href={CATALOG_HREF} className="btn btn-ghost-dark min-h-14 px-7 text-base">
+              Comprar purificador ou refil
               <Icon name="arrow" className="size-4" />
-            </a>
+            </Link>
           </div>
 
-          <ul className="reveal-fade mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-white/60" style={{ animationDelay: "820ms" }}>
-            <li className="flex items-center gap-2">
-              <Icon name="pin" className="size-4 text-crystal" /> Salvador e região
-            </li>
-            <li className="flex items-center gap-2">
-              <Icon name="headset" className="size-4 text-crystal" /> Atendimento especializado
-            </li>
-            <li className="flex items-center gap-2">
-              <Icon name="chat" className="size-4 text-crystal" /> Orçamento pelo WhatsApp
-            </li>
-          </ul>
+          <div className="reveal-fade mt-8 border-t border-white/10 pt-6" style={{ animationDelay: "820ms" }}>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/45">Qual é o problema do seu purificador?</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {symptoms.map((s) => (
+                <li key={s.label}>
+                  <WhatsAppLink
+                    location="hero_symptom"
+                    label={s.label}
+                    message={s.msg}
+                    interest="Assistência técnica"
+                    className="inline-flex items-center gap-2 rounded-full border border-wa-light/45 bg-wa/25 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-wa hover:bg-wa"
+                  >
+                    {s.label}
+                    <WhatsAppGlyph className="size-3.5 text-wa-light" />
+                  </WhatsAppLink>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <div className="reveal-fade relative mx-auto w-[min(78vw,400px)] lg:w-full" style={{ animationDelay: "400ms" }}>
-          <HeroVisual />
+        <div className="reveal-fade relative order-first mx-auto w-[min(60vw,250px)] lg:order-none lg:w-full" style={{ animationDelay: "200ms" }}>
+          <HeroShowcase />
         </div>
       </div>
-
-      {/* Indicador de rolagem */}
-      <a
-        href="#credibilidade"
-        aria-label="Explore o site"
-        className="absolute bottom-10 right-8 hidden flex-col items-center gap-3 xl:right-12 text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-white/45 transition-colors hover:text-white lg:flex"
-      >
-        <span className="relative flex h-10 w-6 justify-center rounded-full border border-white/25 pt-2">
-          <span className="block h-2 w-1 rounded-full bg-crystal" style={{ animation: "scroll-dot 1.8s ease-in-out infinite" }} />
-        </span>
-        Explore
-      </a>
     </section>
   );
 }

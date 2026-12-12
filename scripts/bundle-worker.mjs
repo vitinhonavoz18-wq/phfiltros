@@ -6,6 +6,7 @@
 import { readdirSync, statSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, relative, extname } from "node:path";
 import { createHash } from "node:crypto";
+import { REDIRECTS } from "../worker/redirects.js";
 
 const OUT = "out";
 const DEST = ".bundle";
@@ -39,6 +40,7 @@ files.filter((f) => !f.endsWith("_headers")).forEach((f, i) => {
 const src = `${imports}
 const FILES = new Map([\n${entries.join(",\n")}\n]);
 const SECURITY = ${JSON.stringify(parseHeaders())};
+const REDIRECTS = ${JSON.stringify(REDIRECTS)};
 
 function cacheFor(path) {
   if (path.startsWith("/_next/static/")) return "public, max-age=31536000, immutable";
@@ -62,6 +64,8 @@ export default {
     const url = new URL(request.url);
     if (url.protocol === "http:") { url.protocol = "https:"; return Response.redirect(url.toString(), 301); }
     if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
+    const moved = REDIRECTS[url.pathname.replace(/\\/$/, "")];
+    if (moved) return Response.redirect(new URL(moved, url.origin).toString(), 301);
     const r = resolve(url.pathname);
     if (r && r.redirect) return Response.redirect(new URL(r.redirect + url.search, url).toString(), 308);
     const path = r ? r.path : "/404.html";
