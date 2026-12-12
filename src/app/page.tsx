@@ -4,6 +4,7 @@ import { CredibilityBar } from "@/components/sections/CredibilityBar";
 import { FiltrationExperience } from "@/components/sections/FiltrationExperience";
 import { Authority } from "@/components/sections/Authority";
 import { Services } from "@/components/sections/Services";
+import { AssistanceProcess } from "@/components/sections/AssistanceProcess";
 import { QuoteWizard } from "@/components/sections/QuoteWizard";
 import { SocialProof } from "@/components/sections/SocialProof";
 import { Regional } from "@/components/sections/Regional";
@@ -41,6 +42,10 @@ export default function Home() {
       </div>
       {campaign && <PromoTicker campaign={campaign} />}
       <CredibilityBar />
+      {/* 1º — Assistência técnica (foco principal) */}
+      <Services />
+      <AssistanceProcess />
+      {/* 2º — Catálogo para compra */}
       <HomeCategories />
       <ProductRail
         id="destaques"
@@ -72,7 +77,6 @@ export default function Home() {
       </section>
       <HomeSolutions />
       <FiltrationExperience />
-      <Services />
       <Authority />
       <ProductRail
         id="recomendados"

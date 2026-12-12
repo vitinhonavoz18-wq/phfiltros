@@ -14,7 +14,8 @@ npm run lint
 | O quê | Arquivo |
 |---|---|
 | WhatsApp, Instagram, endereço, telefone, domínio | `src/config/site.ts` |
-| Serviços, FAQ, depoimentos, textos do hero | `src/config/content.ts` |
+| Serviços, FAQ, depoimentos, textos do hero (`activeHeroVariant`) | `src/config/content.ts` |
+| Vitrine animada do hero (produtos e tempo de troca `INTERVAL_MS`) | `src/components/visuals/HeroShowcase.tsx` + fotos recortadas em `public/produtos/recorte/` |
 | Produtos (preço, disponibilidade, destaques, fotos) | `src/data/products.ts` |
 | Marcas e categorias | `src/data/brands.ts` · `src/data/categories.ts` |
 | Compatibilidade purificador → refil (localizador) | `src/data/catalog.ts` (`equipmentOfPurifier`) + `compatibleWith` de cada produto |

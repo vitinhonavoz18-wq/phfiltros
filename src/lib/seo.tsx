@@ -1,8 +1,8 @@
 import { site, instagramUrl } from "@/config/site";
 import { faqs } from "@/config/content";
 
-export const defaultTitle = "PH Filtros | Purificadores, Filtros e Refis IBBL, Soft e Superzon em Salvador";
-export const defaultDescription = `Purificadores, refis, elementos filtrantes, peças e manutenção. Marcas IBBL, Soft Everest e Superzon, ${site.yearsOfExperience}+ anos de experiência e atendimento em Salvador e região. Peça seu orçamento.`;
+export const defaultTitle = "PH Filtros | Assistência Técnica de Purificadores de Água em Salvador";
+export const defaultDescription = `Assistência técnica em purificadores de água: manutenção, reparo, troca de refil e instalação em Salvador e região. ${site.yearsOfExperience}+ anos de experiência. Catálogo de purificadores e refis IBBL, Soft Everest e Superzon.`;
 
 /** Dados estruturados de empresa local (Schema.org). Só informa o que está confirmado. */
 export function localBusinessJsonLd() {

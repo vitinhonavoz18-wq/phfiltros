@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
-import { navItems, FINDER_HREF } from "./nav";
+import { navItems, FINDER_HREF, ASSISTANCE_MESSAGE } from "./nav";
 import { Icon, WhatsAppGlyph } from "@/components/ui/Icon";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { PromoBar } from "@/components/campaign/PromoBar";
@@ -72,9 +72,9 @@ export function Header() {
             <Icon name="cartridge" className="size-4 text-crystal" />
             Encontre seu filtro
           </Link>
-          <WhatsAppLink location="header" className="btn btn-primary hidden min-h-11 px-5 text-sm md:inline-flex">
+          <WhatsAppLink location="header" label="Solicitar assistência" message={ASSISTANCE_MESSAGE} interest="Assistência técnica" className="btn btn-primary hidden min-h-11 px-5 text-sm md:inline-flex">
             <WhatsAppGlyph className="size-4" />
-            <span className="cmp-off">Solicitar orçamento</span>
+            <span className="cmp-off">Solicitar assistência</span>
             <span className="cmp-on">Quero 30% OFF</span>
           </WhatsAppLink>
           <button
@@ -164,9 +164,9 @@ export function Header() {
               <span className="text-sm text-white/60">Pelo modelo do seu purificador</span>
             </span>
           </Link>
-          <WhatsAppLink location="menu_mobile" onClick={() => setOpen(false)} className="btn btn-primary mt-4 w-full">
+          <WhatsAppLink location="menu_mobile" label="Solicitar assistência técnica" message={ASSISTANCE_MESSAGE} interest="Assistência técnica" onClick={() => setOpen(false)} className="btn btn-primary mt-4 w-full">
             <WhatsAppGlyph className="size-5" />
-            Solicitar meu orçamento
+            Solicitar assistência técnica
           </WhatsAppLink>
           <p className="mt-6 text-center text-sm text-white/50">
             Mais de {site.yearsOfExperience} anos de experiência · {site.region}

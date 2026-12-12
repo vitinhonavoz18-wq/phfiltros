@@ -8,8 +8,8 @@ const campaign = getBuildCampaign();
 const reasons = [
   {
     icon: "medal",
-    title: `Mais de ${site.yearsOfExperience} anos em filtragem de água`,
-    text: "Conhecimento acumulado para orientar a escolha do equipamento e do refil adequado à sua rotina.",
+    title: `Mais de ${site.yearsOfExperience} anos cuidando de purificadores`,
+    text: "Experiência para diagnosticar o problema e indicar a solução certa: do reparo à troca do refil.",
   },
   {
     icon: "grid",

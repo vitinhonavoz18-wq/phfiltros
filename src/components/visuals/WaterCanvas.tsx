@@ -7,6 +7,8 @@ import { useEffect, useRef } from "react";
  * - Reage ao movimento do mouse/toque e recebe "gotas" aleatórias.
  * - Pausa automaticamente fora da tela e com a aba oculta.
  * - Desativada para quem prefere movimento reduzido.
+ * - Celulares/aparelhos modestos: grade mais grossa, 30 fps e sem filtro de
+ *   desfoque (o próprio redimensionamento do canvas já suaviza a imagem).
  */
 export function WaterCanvas({ className = "", scale = 5, intensity = 1 }: { className?: string; scale?: number; intensity?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -18,8 +20,13 @@ export function WaterCanvas({ className = "", scale = 5, intensity = 1 }: { clas
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    const lowPower = (navigator.hardwareConcurrency || 4) <= 4;
-    const cellScale = lowPower ? scale + 2 : scale;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const lowPower = coarse || (navigator.hardwareConcurrency || 4) <= 4;
+    const baseScale = lowPower ? scale + 3 : scale;
+    /** Teto de células da simulação: mantém o custo por quadro previsível. */
+    const MAX_CELLS = lowPower ? 7000 : 20000;
+    let cellScale = baseScale;
+    let lastMove = 0;
     let w = 0,
       h = 0,
       a: Float32Array,
@@ -32,6 +39,7 @@ export function WaterCanvas({ className = "", scale = 5, intensity = 1 }: { clas
 
     const resize = () => {
       const r = canvas.getBoundingClientRect();
+      cellScale = Math.max(baseScale, Math.sqrt((r.width * r.height) / MAX_CELLS));
       w = Math.max(32, Math.ceil(r.width / cellScale));
       h = Math.max(32, Math.ceil(r.height / cellScale));
       canvas.width = w;
@@ -56,7 +64,7 @@ export function WaterCanvas({ className = "", scale = 5, intensity = 1 }: { clas
     };
 
     const step = () => {
-      const damping = 0.975;
+      const damping = 0.968;
       for (let y = 1; y < h - 1; y++) {
         const row = y * w;
         for (let x = 1; x < w - 1; x++) {
@@ -71,7 +79,7 @@ export function WaterCanvas({ className = "", scale = 5, intensity = 1 }: { clas
 
     const render = () => {
       const data = img.data;
-      const k = 3.2 * intensity;
+      const k = 2.3 * intensity;
       for (let y = 1; y < h - 1; y++) {
         const row = y * w;
         for (let x = 1; x < w - 1; x++) {
@@ -81,13 +89,13 @@ export function WaterCanvas({ className = "", scale = 5, intensity = 1 }: { clas
           const light = dx * 0.6 + dy; // luz vinda de cima/esquerda
           const p = i * 4;
           if (light > 0) {
-            const v = Math.min(255, light * k * 22);
+            const v = Math.min(200, light * k * 20);
             data[p] = 120;
             data[p + 1] = 225;
             data[p + 2] = 255;
             data[p + 3] = v;
           } else {
-            const v = Math.min(140, -light * k * 10);
+            const v = Math.min(90, -light * k * 8);
             data[p] = 0;
             data[p + 1] = 10;
             data[p + 2] = 25;
@@ -100,11 +108,11 @@ export function WaterCanvas({ className = "", scale = 5, intensity = 1 }: { clas
 
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      if (lowPower && now - last < 32) return;
+      if (lowPower && now - last < 33) return;
       last = now;
-      if (now - lastDrop > 700 + Math.random() * 900) {
+      if (now - lastDrop > 1300 + Math.random() * 1400) {
         lastDrop = now;
-        disturb(Math.random() * w, Math.random() * h, 2, 9);
+        disturb(Math.random() * w, Math.random() * h, 2, 5);
       }
       step();
       render();
@@ -121,11 +129,15 @@ export function WaterCanvas({ className = "", scale = 5, intensity = 1 }: { clas
     };
 
     const onMove = (e: PointerEvent) => {
+      if (!running) return;
+      // Limita a ~40 toques por segundo: o rastro continua fluido e custa menos.
+      if (e.timeStamp - lastMove < 25) return;
+      lastMove = e.timeStamp;
       const r = canvas.getBoundingClientRect();
       const x = ((e.clientX - r.left) / r.width) * w;
       const y = ((e.clientY - r.top) / r.height) * h;
       if (x < 0 || y < 0 || x > w || y > h) return;
-      disturb(x, y, 2, e.pointerType === "touch" ? 10 : 5);
+      disturb(x, y, 3, e.pointerType === "touch" ? 3 : 2.2);
     };
 
     resize();
@@ -156,5 +168,5 @@ export function WaterCanvas({ className = "", scale = 5, intensity = 1 }: { clas
     };
   }, [scale, intensity]);
 
-  return <canvas ref={ref} aria-hidden="true" style={{ filter: "blur(1.5px)" }} className={`pointer-events-none absolute inset-0 h-full w-full ${className}`} />;
+  return <canvas ref={ref} aria-hidden="true" className={`water-canvas pointer-events-none absolute inset-0 h-full w-full ${className}`} />;
 }

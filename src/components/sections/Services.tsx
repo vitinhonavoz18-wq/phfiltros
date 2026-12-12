@@ -12,13 +12,13 @@ export function Services() {
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <div data-reveal>
-            <p className="eyebrow text-crystal">Instalação e manutenção</p>
+            <p className="eyebrow text-crystal">Assistência técnica PH Filtros</p>
             <h2 id="servicos-title" className="font-display mt-4 max-w-3xl text-[clamp(2.1rem,4.6vw,3.6rem)] font-semibold leading-[1.05]">
-              Seu purificador precisa de manutenção?
+              Assistência técnica completa para o seu purificador.
             </h2>
           </div>
           <p data-reveal style={{ ["--reveal-delay" as string]: "120ms" }} className="max-w-sm text-white/60">
-            Conte com a PH Filtros para cuidar do seu equipamento e manter seu sistema de purificação funcionando adequadamente.
+            Seu purificador precisa de manutenção? Conte com a PH Filtros para cuidar do seu equipamento e manter seu sistema de purificação funcionando adequadamente.
           </p>
         </div>
 
@@ -52,7 +52,7 @@ export function Services() {
         <div data-reveal className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-white/60">Quer saber como funciona cada atendimento e o que está incluso?</p>
           <Link href="/servicos" className="btn btn-ghost-dark min-h-12 px-6 text-sm">
-            Ver detalhes dos serviços <Icon name="arrow" className="size-4" />
+            Ver assistência técnica <Icon name="arrow" className="size-4" />
           </Link>
         </div>
       </div>

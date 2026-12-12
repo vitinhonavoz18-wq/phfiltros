@@ -10,9 +10,9 @@ export function HomeCategories() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div data-reveal>
-            <p className="eyebrow text-brand">Categorias mais procuradas</p>
+            <p className="eyebrow text-brand">Catálogo para compra</p>
             <h2 id="categorias-title" className="font-display mt-3 max-w-2xl text-[clamp(2rem,4.2vw,3.2rem)] font-semibold leading-[1.06] text-ink">
-              Do purificador completo à peça que faltava.
+              Precisa comprar? Do purificador completo à peça que faltava.
             </h2>
           </div>
           <Link data-reveal href="/produtos" className="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-brand-600">
@@ -62,7 +62,7 @@ export function HomeCategories() {
               <span className="relative grid size-10 place-items-center rounded-xl bg-white/10 text-crystal">
                 <Icon name="tool" className="size-5" />
               </span>
-              <h3 className="relative mt-4 font-display text-lg font-semibold leading-tight md:text-xl">Manutenção e Serviços</h3>
+              <h3 className="relative mt-4 font-display text-lg font-semibold leading-tight md:text-xl">Assistência Técnica</h3>
               <span className="relative mt-1 text-sm text-white/60">Instalação, troca de refil e reparo</span>
               <span className="relative mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-crystal">
                 Ver serviços <Icon name="arrow" className="size-4 transition-transform group-hover:translate-x-1" />

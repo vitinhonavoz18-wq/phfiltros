@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   applicationName: site.name,
   alternates: { canonical: "/" },
   keywords: [
+    "assistência técnica purificador de água Salvador",
+    "conserto de purificador de água",
+    "manutenção de purificador IBBL",
     "filtros de água em Salvador",
     "purificador de água Salvador",
     "refil para purificador",

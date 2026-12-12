@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { WhatsAppGlyph, Icon } from "@/components/ui/Icon";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { openSearch } from "@/components/catalog/SearchDialog";
-import { FINDER_HREF } from "./nav";
+import { FINDER_HREF, ASSISTANCE_MESSAGE } from "./nav";
 import { track } from "@/lib/analytics";
 
 /**
@@ -71,9 +71,9 @@ export function ContactDock() {
               <Icon name="cartridge" className="size-5 text-crystal" />
               Meu refil
             </Link>
-            <WhatsAppLink location="mobile_bar" className="btn btn-wa min-h-12 flex-1 whitespace-nowrap px-3 text-sm">
+            <WhatsAppLink location="mobile_bar" label="Pedir assistência" message={ASSISTANCE_MESSAGE} interest="Assistência técnica" className="btn btn-wa min-h-12 flex-1 whitespace-nowrap px-3 text-sm">
               <WhatsAppGlyph className="size-5" />
-              <span className="cmp-off">Falar no WhatsApp</span>
+              <span className="cmp-off">Pedir assistência</span>
               <span className="cmp-on">Quero 30% OFF</span>
             </WhatsAppLink>
           </div>

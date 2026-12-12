@@ -53,8 +53,8 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Serviços">
-            <h2 className="eyebrow text-white/60">Serviços</h2>
+          <nav aria-label="Assistência técnica">
+            <h2 className="eyebrow text-white/60">Assistência técnica</h2>
             <ul className="mt-5 space-y-3 text-[0.95rem]">
               {services.map((s) => (
                 <li key={s.slug}>

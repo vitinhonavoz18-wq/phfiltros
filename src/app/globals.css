@@ -570,3 +570,10 @@ html[data-campaign] .cmp-off {
     animation: none !important;
   }
 }
+
+/* Desfoque da água só em telas com mouse (no celular custa caro e o canvas já é suave). */
+@media (pointer: fine) {
+  .water-canvas {
+    filter: blur(1.5px);
+  }
+}

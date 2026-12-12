@@ -1,3 +1,5 @@
+import { site } from "./site";
+
 /**
  * ============================================================
  *  CONTEÚDO EDITÁVEL — serviços, FAQ e depoimentos
@@ -42,28 +44,6 @@ export type Service = {
  */
 export const services: Service[] = [
   {
-    slug: "instalacao-de-purificadores",
-    name: "Instalação de purificadores",
-    pain: "Comprou o purificador e não quer correr risco de vazamento?",
-    description:
-      "Instalamos seu purificador na bancada ou na parede, conectado à rede de água, seguindo o manual do fabricante. Verificamos a pressão e indicamos a válvula reguladora quando necessário.",
-    includes: ["Ligação à rede hidráulica", "Fixação em bancada ou parede", "Verificação de pressão e vazamentos", "Orientação de uso"],
-    icon: "install",
-    whatsappMessage: "Olá! Gostaria de agendar a instalação de um purificador. Marca/modelo: ",
-    confirmed: false,
-  },
-  {
-    slug: "troca-de-refis",
-    name: "Troca de refis",
-    pain: "Perdeu a conta de quando trocou o refil pela última vez?",
-    description:
-      "Levamos o refil compatível com o seu modelo e fazemos a troca no prazo indicado pelo fabricante. Você não precisa descobrir sozinho qual refil comprar.",
-    includes: ["Refil compatível com o seu modelo", "Troca e teste de funcionamento", "Avaliação da mangueira e conexões", "Lembrete do próximo prazo"],
-    icon: "refresh",
-    whatsappMessage: "Olá! Preciso trocar o refil do meu purificador. Marca/modelo: ",
-    confirmed: false,
-  },
-  {
     slug: "manutencao-de-purificadores",
     name: "Manutenção de purificadores",
     pain: "Água com gosto diferente, vazão fraca ou gelando pouco?",
@@ -86,6 +66,17 @@ export const services: Service[] = [
     confirmed: false,
   },
   {
+    slug: "troca-de-refis",
+    name: "Troca de refis",
+    pain: "Perdeu a conta de quando trocou o refil pela última vez?",
+    description:
+      "Levamos o refil compatível com o seu modelo e fazemos a troca no prazo indicado pelo fabricante. Você não precisa descobrir sozinho qual refil comprar.",
+    includes: ["Refil compatível com o seu modelo", "Troca e teste de funcionamento", "Avaliação da mangueira e conexões", "Lembrete do próximo prazo"],
+    icon: "refresh",
+    whatsappMessage: "Olá! Preciso trocar o refil do meu purificador. Marca/modelo: ",
+    confirmed: false,
+  },
+  {
     slug: "substituicao-de-componentes",
     name: "Substituição de componentes",
     pain: "Torneira, bica, válvula ou mangueira com defeito?",
@@ -94,6 +85,17 @@ export const services: Service[] = [
     includes: ["Identificação da peça", "Verificação de disponibilidade", "Substituição e teste", "Orientação de uso"],
     icon: "tool",
     whatsappMessage: "Olá! Preciso substituir uma peça do meu purificador. Marca/modelo e peça: ",
+    confirmed: false,
+  },
+  {
+    slug: "instalacao-de-purificadores",
+    name: "Instalação de purificadores",
+    pain: "Comprou o purificador e não quer correr risco de vazamento?",
+    description:
+      "Instalamos seu purificador na bancada ou na parede, conectado à rede de água, seguindo o manual do fabricante. Verificamos a pressão e indicamos a válvula reguladora quando necessário.",
+    includes: ["Ligação à rede hidráulica", "Fixação em bancada ou parede", "Verificação de pressão e vazamentos", "Orientação de uso"],
+    icon: "install",
+    whatsappMessage: "Olá! Gostaria de agendar a instalação de um purificador. Marca/modelo: ",
     confirmed: false,
   },
   {
@@ -152,10 +154,17 @@ export const testimonials: { name: string; text: string; source: string; rating?
 
 /**
  * Textos da primeira dobra da página inicial.
- * Troque `activeHeroVariant` para "marcas" para usar a comunicação que destaca
+ * Troque `activeHeroVariant` para "principal" (loja) ou "marcas" para usar a comunicação que destaca
  * a variedade de marcas (útil em campanhas de mídia paga por marca).
  */
 export const heroVariants = {
+  assistencia: {
+    eyebrow: "Assistência técnica em purificadores de água",
+    titleA: "Assistência técnica",
+    titleB: "para o seu purificador de água.",
+    subtitle:
+      `Manutenção, reparo, troca de refil e instalação em Salvador e região, com mais de ${site.yearsOfExperience} anos de experiência em filtragem. Conte o problema pelo WhatsApp e receba a orientação de um especialista.`,
+  },
   principal: {
     eyebrow: "Purificadores, refis, peças e manutenção",
     titleA: "Água pura, qualidade",
@@ -172,4 +181,4 @@ export const heroVariants = {
   },
 } as const;
 
-export const activeHeroVariant: keyof typeof heroVariants = "principal";
+export const activeHeroVariant: keyof typeof heroVariants = "assistencia";

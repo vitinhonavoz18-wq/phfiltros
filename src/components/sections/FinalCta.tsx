@@ -52,17 +52,17 @@ export function FinalCta() {
           <Image src="/brand/ph-drop.webp" alt="" width={160} height={240} className="h-auto w-full animate-float drop-shadow-[0_20px_40px_rgba(0,200,245,.45)]" />
         </div>
         <h2 id="cta-final-title" data-reveal className="font-display mt-10 text-[clamp(2.2rem,5.4vw,4.4rem)] font-semibold leading-[1.04]">
-          Sua próxima escolha pode transformar a <span className="text-water">qualidade da sua água.</span>
+          Purificador com problema? <span className="text-water">A PH Filtros resolve.</span>
         </h2>
         <p data-reveal style={{ ["--reveal-delay" as string]: "100ms" }} className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/70">
-          Conte com quem possui mais de {site.yearsOfExperience} anos de experiência para encontrar a solução adequada para você.
+          Assistência técnica, troca de refil e instalação com quem tem mais de {site.yearsOfExperience} anos de experiência em filtragem de água.
         </p>
         <div data-reveal style={{ ["--reveal-delay" as string]: "180ms" }} className="mt-11 flex flex-col items-center gap-4">
-          <WhatsAppLink location="final_cta" label="Falar com um especialista" className="btn btn-primary min-h-16 px-9 text-lg">
+          <WhatsAppLink location="final_cta" label="Solicitar assistência técnica" message="Olá! Preciso de assistência técnica para o meu purificador. Marca/modelo e o que está acontecendo: " interest="Assistência técnica" className="btn btn-primary min-h-16 px-9 text-lg">
             <WhatsAppGlyph className="size-6" />
-            Falar com um especialista
+            Solicitar assistência técnica
           </WhatsAppLink>
-          <p className="text-sm text-white/55">Solicite seu orçamento pelo WhatsApp.</p>
+          <p className="text-sm text-white/55">Atendimento pelo WhatsApp em Salvador e região.</p>
         </div>
         </div>
       </div>
