@@ -22,7 +22,7 @@ export function Hero() {
       {/* Fundo cinematográfico */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_75%_30%,#0a3a6e_0%,#041426_42%,#020810_75%)]" />
       <div aria-hidden className="absolute -left-40 top-1/3 -z-10 size-[520px] rounded-full bg-brand/20 blur-[120px]" />
-      <WaterCanvas className="-z-10 opacity-60 mix-blend-screen" />
+      <WaterCanvas className="-z-10 opacity-45 mix-blend-screen" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-abyss" />
 
       <div className="mx-auto grid min-h-[calc(100svh-var(--header-h)-var(--promo-h))] max-w-7xl items-center gap-2 px-5 pb-12 pt-2 md:px-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-8 lg:pb-16 lg:pt-6">
@@ -55,7 +55,7 @@ export function Hero() {
               label="Solicitar assistência técnica"
               message="Olá! Preciso de assistência técnica para o meu purificador. Marca/modelo e o que está acontecendo: "
               interest="Assistência técnica"
-              className="btn btn-primary min-h-14 px-7 text-base"
+              className="btn btn-wa min-h-14 px-7 text-base"
             >
               <WhatsAppGlyph className="size-5" />
               Solicitar assistência técnica
@@ -76,10 +76,10 @@ export function Hero() {
                     label={s.label}
                     message={s.msg}
                     interest="Assistência técnica"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[.04] px-4 py-2 text-sm font-semibold text-white/85 transition-colors hover:border-crystal/50 hover:text-white"
+                    className="inline-flex items-center gap-2 rounded-full border border-wa-light/45 bg-wa/25 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-wa hover:bg-wa"
                   >
                     {s.label}
-                    <Icon name="arrowUpRight" className="size-3.5 text-crystal" />
+                    <WhatsAppGlyph className="size-3.5 text-wa-light" />
                   </WhatsAppLink>
                 </li>
               ))}

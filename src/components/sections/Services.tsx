@@ -40,7 +40,7 @@ export function Services() {
                   label={s.name}
                   message={s.whatsappMessage}
                   interest={s.name}
-                  className="inline-flex items-center gap-2 justify-self-start rounded-full border border-white/15 px-5 py-3 text-sm font-semibold transition-all duration-500 hover:border-crystal hover:bg-crystal hover:text-abyss md:justify-self-end"
+                  className="inline-flex items-center gap-2 justify-self-start rounded-full bg-wa px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_-10px_rgba(18,122,64,.7)] transition-all duration-500 hover:bg-[#0e6634] md:justify-self-end"
                 >
                   Solicitar atendimento
                   <Icon name="arrowUpRight" className="size-4" />

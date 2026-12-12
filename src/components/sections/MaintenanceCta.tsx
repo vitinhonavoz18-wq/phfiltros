@@ -22,7 +22,7 @@ export function MaintenanceCta({ withLink = false }: { withLink?: boolean }) {
             location="maintenance_cta"
             label="Solicitar atendimento"
             message="Olá! Meu purificador precisa de manutenção. Marca/modelo e o que está acontecendo: "
-            className="btn btn-primary min-h-16 px-9 text-lg"
+            className="btn btn-wa min-h-16 px-9 text-lg"
           >
             <WhatsAppGlyph className="size-6" />
             Solicitar atendimento

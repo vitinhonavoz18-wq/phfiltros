@@ -58,7 +58,7 @@ export function FinalCta() {
           Assistência técnica, troca de refil e instalação com quem tem mais de {site.yearsOfExperience} anos de experiência em filtragem de água.
         </p>
         <div data-reveal style={{ ["--reveal-delay" as string]: "180ms" }} className="mt-11 flex flex-col items-center gap-4">
-          <WhatsAppLink location="final_cta" label="Solicitar assistência técnica" message="Olá! Preciso de assistência técnica para o meu purificador. Marca/modelo e o que está acontecendo: " interest="Assistência técnica" className="btn btn-primary min-h-16 px-9 text-lg">
+          <WhatsAppLink location="final_cta" label="Solicitar assistência técnica" message="Olá! Preciso de assistência técnica para o meu purificador. Marca/modelo e o que está acontecendo: " interest="Assistência técnica" className="btn btn-wa min-h-16 px-9 text-lg">
             <WhatsAppGlyph className="size-6" />
             Solicitar assistência técnica
           </WhatsAppLink>

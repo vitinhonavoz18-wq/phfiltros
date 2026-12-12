@@ -48,7 +48,7 @@ export default async function BrandPage({ params }: { params: Promise<{ marca: s
             location="brand_page"
             label={b.name}
             message={`Olá! Gostaria de ajuda para escolher um produto ${b.name} no site da PH Filtros.`}
-            className="btn btn-primary"
+            className="btn btn-wa"
           >
             <WhatsAppGlyph className="size-5" />
             Ajuda para escolher {b.short}

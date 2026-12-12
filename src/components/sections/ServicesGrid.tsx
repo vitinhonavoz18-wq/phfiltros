@@ -28,7 +28,7 @@ export function ServicesGrid() {
               </li>
             ))}
           </ul>
-          <WhatsAppLink location="service_card" label={s.name} message={s.whatsappMessage} interest={s.name} className="btn btn-ghost-light mt-7 self-start group-hover:border-brand group-hover:text-brand">
+          <WhatsAppLink location="service_card" label={s.name} message={s.whatsappMessage} interest={s.name} className="btn btn-wa-ghost mt-7 self-start">
             Solicitar atendimento
             <Icon name="arrowUpRight" className="size-4" />
           </WhatsAppLink>

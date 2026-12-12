@@ -55,7 +55,7 @@ export default function ContactPage() {
         crumbs={[{ href: "/", label: "Início" }, { label: "Contato" }]}
       >
         <div className="reveal-fade mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "380ms" }}>
-          <WhatsAppLink location="contact_hero" label="Falar no WhatsApp" className="btn btn-primary min-h-14 px-7">
+          <WhatsAppLink location="contact_hero" label="Falar no WhatsApp" className="btn btn-wa min-h-14 px-7">
             <WhatsAppGlyph className="size-5" />
             Falar no WhatsApp
           </WhatsAppLink>

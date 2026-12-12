@@ -44,7 +44,7 @@ export default function ServicesPage() {
         crumbs={[{ href: "/", label: "Início" }, { label: "Assistência Técnica" }]}
       >
         <div className="reveal-fade mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "380ms" }}>
-          <WhatsAppLink location="services_hero" label="Solicitar atendimento" message="Olá! Gostaria de solicitar um atendimento técnico para o meu purificador. Marca/modelo: " className="btn btn-primary min-h-14 px-7">
+          <WhatsAppLink location="services_hero" label="Solicitar atendimento" message="Olá! Gostaria de solicitar um atendimento técnico para o meu purificador. Marca/modelo: " className="btn btn-wa min-h-14 px-7">
             <WhatsAppGlyph className="size-5" />
             Solicitar atendimento
           </WhatsAppLink>

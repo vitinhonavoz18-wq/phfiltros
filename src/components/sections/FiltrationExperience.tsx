@@ -284,7 +284,7 @@ export function FiltrationExperience() {
                 <WhatsAppLink
                   location="filtration_section"
                   message="Olá! Vi no site como funciona a filtragem e gostaria de ajuda para escolher o filtro certo."
-                  className="btn btn-ghost-dark"
+                  className="btn btn-wa"
                 >
                   Quero ajuda para escolher
                   <Icon name="arrow" className="size-4" />

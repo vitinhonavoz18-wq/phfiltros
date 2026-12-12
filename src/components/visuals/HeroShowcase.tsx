@@ -12,15 +12,15 @@ import { useEffect, useRef, useState } from "react";
 const INTERVAL_MS = 1000;
 
 const ITEMS = [
-  { src: "/produtos/recorte/ibbl-fr600-exclusive-prata.webp", w: 598, h: 806, label: "IBBL FR600 Exclusive", href: "/produtos/purificadores/purificador-ibbl-fr600-exclusive" },
-  { src: "/produtos/recorte/soft-star-preto.webp", w: 603, h: 805, label: "Soft Everest Star", href: "/produtos/purificadores/purificador-soft-everest-star" },
-  { src: "/produtos/recorte/superzon-toplife-vermelho.webp", w: 668, h: 790, label: "Superzon Toplife", href: "/produtos/purificadores/purificador-superzon-toplife-alcalina-gelada" },
-  { src: "/produtos/recorte/ibbl-due-grafite.webp", w: 587, h: 805, label: "IBBL Due", href: "/produtos/purificadores/purificador-ibbl-due-compressor" },
-  { src: "/produtos/recorte/soft-slim-cereja.webp", w: 620, h: 794, label: "Soft Everest Slim", href: "/produtos/purificadores/purificador-soft-everest-slim" },
-  { src: "/produtos/recorte/superzon-blueoxi.webp", w: 806, h: 616, label: "Superzon BlueOxi", href: "/produtos/purificadores/purificador-superzon-blueoxi-alcalina-natural" },
-  { src: "/produtos/recorte/ibbl-vivax-pro-prata.webp", w: 602, h: 805, label: "IBBL Viváx Pro", href: "/produtos/purificadores/purificador-ibbl-vivax-pro" },
-  { src: "/produtos/recorte/soft-fit-cereja.webp", w: 717, h: 706, label: "Soft Everest Fit", href: "/produtos/purificadores/purificador-soft-everest-fit" },
-  { src: "/produtos/recorte/ibbl-e-due-prata.webp", w: 606, h: 785, label: "IBBL E-Due", href: "/produtos/purificadores/purificador-ibbl-e-due" },
+  { src: "/produtos/recorte/ibbl-fr600-exclusive-prata.webp", w: 742, h: 1000, label: "IBBL FR600 Exclusive", href: "/produtos/purificadores/purificador-ibbl-fr600-exclusive" },
+  { src: "/produtos/recorte/soft-star-preto.webp", w: 614, h: 821, label: "Soft Everest Star", href: "/produtos/purificadores/purificador-soft-everest-star" },
+  { src: "/produtos/recorte/superzon-toplife-vermelho.webp", w: 748, h: 886, label: "Superzon Toplife", href: "/produtos/purificadores/purificador-superzon-toplife-alcalina-gelada" },
+  { src: "/produtos/recorte/ibbl-due-grafite.webp", w: 728, h: 1000, label: "IBBL Due", href: "/produtos/purificadores/purificador-ibbl-due-compressor" },
+  { src: "/produtos/recorte/soft-slim-cereja.webp", w: 619, h: 793, label: "Soft Everest Slim", href: "/produtos/purificadores/purificador-soft-everest-slim" },
+  { src: "/produtos/recorte/superzon-blueoxi.webp", w: 861, h: 658, label: "Superzon BlueOxi", href: "/produtos/purificadores/purificador-superzon-blueoxi-alcalina-natural" },
+  { src: "/produtos/recorte/ibbl-vivax-pro-prata.webp", w: 746, h: 1000, label: "IBBL Viváx Pro", href: "/produtos/purificadores/purificador-ibbl-vivax-pro" },
+  { src: "/produtos/recorte/soft-fit-cereja.webp", w: 715, h: 705, label: "Soft Everest Fit", href: "/produtos/purificadores/purificador-soft-everest-fit" },
+  { src: "/produtos/recorte/ibbl-e-due-prata.webp", w: 772, h: 1000, label: "IBBL E-Due", href: "/produtos/purificadores/purificador-ibbl-e-due" },
 ];
 
 export function HeroShowcase() {

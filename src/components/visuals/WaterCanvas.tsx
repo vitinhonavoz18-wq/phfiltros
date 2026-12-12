@@ -64,7 +64,7 @@ export function WaterCanvas({ className = "", scale = 5, intensity = 1 }: { clas
     };
 
     const step = () => {
-      const damping = 0.968;
+      const damping = 0.962;
       for (let y = 1; y < h - 1; y++) {
         const row = y * w;
         for (let x = 1; x < w - 1; x++) {
@@ -79,7 +79,7 @@ export function WaterCanvas({ className = "", scale = 5, intensity = 1 }: { clas
 
     const render = () => {
       const data = img.data;
-      const k = 2.3 * intensity;
+      const k = 1.6 * intensity;
       for (let y = 1; y < h - 1; y++) {
         const row = y * w;
         for (let x = 1; x < w - 1; x++) {
@@ -112,7 +112,7 @@ export function WaterCanvas({ className = "", scale = 5, intensity = 1 }: { clas
       last = now;
       if (now - lastDrop > 1300 + Math.random() * 1400) {
         lastDrop = now;
-        disturb(Math.random() * w, Math.random() * h, 2, 5);
+        disturb(Math.random() * w, Math.random() * h, 2, 3.5);
       }
       step();
       render();
@@ -137,7 +137,7 @@ export function WaterCanvas({ className = "", scale = 5, intensity = 1 }: { clas
       const x = ((e.clientX - r.left) / r.width) * w;
       const y = ((e.clientY - r.top) / r.height) * h;
       if (x < 0 || y < 0 || x > w || y > h) return;
-      disturb(x, y, 3, e.pointerType === "touch" ? 3 : 2.2);
+      disturb(x, y, 3, e.pointerType === "touch" ? 1.6 : 1.2);
     };
 
     resize();

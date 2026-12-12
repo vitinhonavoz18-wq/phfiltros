@@ -153,7 +153,7 @@ export function ProductView({ product: p }: { product: Product }) {
                 location="product_compat"
                 label={p.name}
                 message={`Olá! Tenho uma dúvida sobre compatibilidade do produto ${p.name} da marca ${brand.name} (modelo ${p.model}). Meu equipamento é: `}
-                className="btn btn-ghost-light min-h-12 text-sm"
+                className="btn btn-wa-ghost min-h-12 text-sm"
               >
                 <Icon name="chat" className="size-4" />
                 Dúvida de compatibilidade
@@ -162,7 +162,7 @@ export function ProductView({ product: p }: { product: Product }) {
                 location="product_install"
                 label={p.name}
                 message={`Olá! Gostaria de solicitar ${isPart ? "a troca/instalação" : "a instalação"} do produto ${p.name} da marca ${brand.name} (modelo ${p.model}).`}
-                className="btn btn-ghost-light min-h-12 text-sm"
+                className="btn btn-wa-ghost min-h-12 text-sm"
               >
                 <Icon name="wrench" className="size-4" />
                 {isPart ? "Solicitar troca" : "Solicitar instalação"}

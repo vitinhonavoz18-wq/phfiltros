@@ -1,4 +1,4 @@
-import { Icon } from "@/components/ui/Icon";
+import { Icon, WhatsAppGlyph } from "@/components/ui/Icon";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 
 /** Sinais de que o purificador precisa de assistência + como funciona o atendimento. */
@@ -36,11 +36,11 @@ export function AssistanceProcess() {
                   label={s.t}
                   message={s.m}
                   interest="Assistência técnica"
-                  className="group flex h-full items-start gap-3 rounded-2xl bg-ice p-4 text-[0.95rem] font-medium text-ink transition-colors hover:bg-brand hover:text-white"
+                  className="group flex h-full items-start gap-3 rounded-2xl border border-wa/15 bg-wa/[.06] p-4 text-[0.95rem] font-medium text-ink transition-colors hover:bg-wa hover:text-white"
                 >
-                  <Icon name="drop" className="mt-0.5 size-5 shrink-0 text-brand group-hover:text-white" />
+                  <WhatsAppGlyph className="mt-0.5 size-5 shrink-0 text-wa group-hover:text-white" />
                   <span className="flex-1">{s.t}</span>
-                  <Icon name="arrowUpRight" className="mt-0.5 size-4 shrink-0 text-brand/60 group-hover:text-white" />
+                  <Icon name="arrowUpRight" className="mt-0.5 size-4 shrink-0 text-wa/70 group-hover:text-white" />
                 </WhatsAppLink>
               </li>
             ))}
